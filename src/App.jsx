@@ -259,7 +259,7 @@ return () => {
 
   const alertTier = getAlertTier(sensor.waterLevel, thresholds);
   const timeToDanger = calculateTimeToDanger(sensor.waterLevel, thresholds.bahaya, sensor.isRaining ? 3.5 : 2.0);
-  const metrics = calculateMetrics();
+  const metrics = calculateMetrics(residents);
 
   // Toast Notification Trigger
   const showToast = (title, message, type = 'info', severity = 0) => {

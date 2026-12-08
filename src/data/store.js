@@ -808,15 +808,20 @@ export function updatePreferences(partial) {
  * CATATAN: successPercentage adalah ESTIMASI SIMULASI (bukan pengukuran pengiriman nyata).
  * Belum ada pelacakan penerimaan pesan; angka ini hanya contoh perhitungan untuk prototipe.
  */
-export function calculateMetrics() {
-  const users = getUsers().filter(u => u.role !== 'admin');
-  const alerts = getAlerts();
+export function calculateMetrics(residentsSource = []) {
+  // Dashboard resident metrics must use rows fetched from Supabase profiles.
+  // Do not fall back to localStorage: that cache may be stale or empty.
+  const users = Array.isArray(residentsSource)
+    ? residentsSource.filter(user => user.role !== 'admin')
+    : [];
   const helpRequests = getHelpRequests();
   const pendingHelp = helpRequests.filter(r => r.status === 'pending');
 
   const total = users.length;
-  const vulnerableCount = users.filter(u => u.needs?.elderlyOrDisabled || u.needs?.noSmartphone).length;
-  const digitalCount = users.filter(u => !u.needs?.noSmartphone).length;
+  const vulnerableCount = users.filter(user =>
+    user.needs?.elderlyOrDisabled === true || user.needs?.noSmartphone === true
+  ).length;
+  const digitalCount = users.filter(user => user.needs?.noSmartphone !== true).length;
   const physicalEscortCount = vulnerableCount;
 
   const warnedEarlyCount = Math.max(0, total - Math.min(pendingHelp.length, 1));
