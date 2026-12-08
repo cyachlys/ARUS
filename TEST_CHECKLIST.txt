@@ -1,0 +1,38 @@
+ARUS VALIDATION + ERROR HANDLING TEST CHECKLIST
+
+A. Admin Settings
+[ ] Threshold values empty, negative, >1000, or decimals are rejected.
+[ ] Threshold ordering Waspada < Siaga < Bahaya is enforced.
+[ ] Valid thresholds save successfully.
+[ ] Shelter name/address empty or too short is rejected.
+[ ] Shelter capacity must be an integer from 1 to 100000.
+[ ] Invalid contact number is rejected; valid shelter saves.
+[ ] Repeated clicks do not create duplicate shelters or saves.
+
+B. Manual Alert
+[ ] Invalid water level and custom message >500 chars are rejected.
+[ ] Valid alert saves and appears in alert history.
+[ ] Rapid repeated clicks do not create duplicate alerts.
+[ ] Simulate failed/offline request: clear error appears and retry is possible.
+
+C. Emergency Help Request
+[ ] Address 5-250 chars and description 10-1000 chars required.
+[ ] People count, if entered, must be integer 1-1000.
+[ ] Max 3 photos; each must be JPEG/PNG/WEBP and >0 to 8 MB.
+[ ] GPS coordinates outside valid ranges are rejected.
+[ ] Rapid repeated submit does not send duplicates.
+[ ] Failed photo upload or Supabase insert displays error and cleans uploaded files.
+
+D. Community Flood Report
+[ ] Same address/description and coordinate validations apply.
+[ ] Water level, if entered, must be 0-1000 cm.
+[ ] Max 3 supported image files; upload failure is visible.
+[ ] Failed submission keeps modal open and allows retry.
+[ ] Successful submission retains existing Admin verification workflow.
+
+E. Regression
+[ ] Existing login/logout works.
+[ ] Emergency Help Request still follows Admin/SAR workflow.
+[ ] Community Flood Report remains separate and requires Admin validation before SAR sharing.
+[ ] Alert sound still triggers for new alerts.
+[ ] Shelter list remains visible to SAR and User.
