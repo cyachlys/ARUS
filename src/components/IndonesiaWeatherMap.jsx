@@ -254,7 +254,7 @@ export default function IndonesiaWeatherMap({ lang = 'id', audience = 'user', co
         setError('');
       }
       try {
-        const response = await fetch(`https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=${encodeURIComponent(adm4)}`);
+        const response = await fetch(`/api/bmkg?adm4=${encodeURIComponent(adm4)}`);
         if (!response.ok) throw new Error(`BMKG (${response.status})`);
         const result = await response.json();
         const entries = (result.data || [])

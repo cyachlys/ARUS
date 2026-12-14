@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CloudRain, Cloud, Sun, RefreshCw, MapPin, Droplets, Thermometer, Waves } from 'lucide-react';
 
-const BMKG_URL = 'https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=32.16.09.2010';
+const BMKG_URL = '/api/bmkg?adm4=32.16.09.2010';
 
 export default function BMKGWeatherCard({ lang = 'id', audience = 'user' }) {
   const [forecast, setForecast] = useState(null);
